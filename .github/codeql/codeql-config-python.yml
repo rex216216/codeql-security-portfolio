@@ -1,0 +1,4 @@
+name: "Custom Python Security Queries"
+
+queries:
+  - uses: ./my-custom-queries/python

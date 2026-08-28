@@ -1,0 +1,3 @@
+- description: "Python security queries"
+- queries: .
+  from: my-custom-queries/python

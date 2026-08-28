@@ -1,0 +1,9 @@
+name: my-custom-queries-cpp
+version: 1.0.0
+description: Custom security queries for C/C++
+license: MIT
+groups:
+  - cpp
+dependencies:
+  codeql/cpp-all: ^12.0.0
+  codeql/cpp-queries: ^1.0.0

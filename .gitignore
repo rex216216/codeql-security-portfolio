@@ -1,0 +1,46 @@
+# CodeQL databases and logs
+src/*-db/
+*.db/
+*.db-journal
+*.log
+*.sqlite
+*.sqlite3
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.token
+*.secret
+secrets.*
+credentials.*
+
+# Python / local tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Duplicate scaffold folder (removed, but ignore if recreated)
+queries/
+
+# Generated SARIF outputs (regenerate with commands in results/README.md)
+results/*.sarif
+
+# Office temp files
+~$*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.vscode/*.log
+.idea/
+
+# CodeQL pack cache (optional)
+.qlpacks/

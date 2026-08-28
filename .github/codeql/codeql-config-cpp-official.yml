@@ -1,0 +1,4 @@
+name: "Official C/C++ Security Queries"
+
+queries:
+  - uses: security-extended

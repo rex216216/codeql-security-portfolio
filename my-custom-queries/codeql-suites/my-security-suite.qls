@@ -1,0 +1,5 @@
+- description: "All custom security queries (run per language database)"
+- queries: .
+  from: my-custom-queries/python
+- queries: .
+  from: my-custom-queries/cpp

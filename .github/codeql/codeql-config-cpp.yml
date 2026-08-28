@@ -1,0 +1,4 @@
+name: "Custom C/C++ Security Queries"
+
+queries:
+  - uses: ./my-custom-queries/cpp

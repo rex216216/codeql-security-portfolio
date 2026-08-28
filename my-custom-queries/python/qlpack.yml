@@ -1,0 +1,9 @@
+name: my-custom-queries-python
+version: 1.0.0
+description: Custom security queries for Python
+license: MIT
+groups:
+  - python
+dependencies:
+  codeql/python-all: ^2.0.0
+  codeql/python-queries: ^1.0.0

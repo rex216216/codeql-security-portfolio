@@ -1,0 +1,59 @@
+name: "CodeQL Custom Queries"
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  schedule:
+    - cron: '0 6 * * 1'
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }}, ${{ matrix.query-set }})
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: python
+            query-set: official
+            build-mode: none
+            config-file: .github/codeql/codeql-config-python-official.yml
+          - language: python
+            query-set: custom
+            build-mode: none
+            config-file: .github/codeql/codeql-config-python.yml
+          - language: cpp
+            query-set: official
+            build-mode: manual
+            config-file: .github/codeql/codeql-config-cpp-official.yml
+          - language: cpp
+            query-set: custom
+            build-mode: manual
+            config-file: .github/codeql/codeql-config-cpp.yml
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          config-file: ${{ matrix.config-file }}
+
+      - name: Build C/C++ sample
+        if: matrix.language == 'cpp'
+        run: gcc -c src/test_C.c -o src/test_C.o
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:${{ matrix.language }}/queries:${{ matrix.query-set }}"
