@@ -13,6 +13,7 @@ This project demonstrates:
 - **Query pack organization** — shared libraries, metadata, and query suites
 - **Controlled testing** against vulnerable sample code in `src/`
 - **CI/CD integration** — GitHub Actions running official and custom queries in parallel
+- **Tool comparison study** — CodeQL vs Semgrep across five languages, in `sast-comparison/`
 
 ## Repository Structure
 
@@ -25,11 +26,23 @@ codeql/
 ├── src/                   # Sample vulnerable code for testing
 │   ├── test.py            # Python command injection sample
 │   └── test_C.c           # C buffer overflow + command injection sample
-├── results/               # SARIF outputs (generated locally; see results/README.md)
+├── results/               # SARIF outputs for src/ (generated locally; see results/README.md)
+├── sast-comparison/       # CodeQL vs Semgrep comparison study (5 languages)
+│   ├── source-codes/      # Java, Node.js, Python, TypeScript, PHP samples
+│   ├── results/           # Committed SARIF + Coverity-free result set
+│   ├── scripts/           # run-scans.ps1 scanner runner + guide
+│   ├── results.csv        # 55-row comparison matrix
+│   ├── real_results.csv   # 74 normalized finding records
+│   └── summary.md         # Full analysis report
 ├── screenshots/           # Result screenshots
 ├── report/                # Report (CodeQL.pptx, CodeQL.md)
 └── .github/               # CI/CD configuration
 ```
+
+> **Note on the two `results/` folders:** the top-level `results/` holds SARIF for
+> `src/` only and its contents are gitignored (`results/*.sarif`). The
+> `sast-comparison/results/` folder is committed scan output for the comparison
+> study and is deliberately tracked.
 
 ## Quick Start
 
@@ -115,6 +128,27 @@ The full report is available at:
 
 - [`report/CodeQL.pptx`](report/CodeQL.pptx) — presentation
 - [`report/CodeQL.md`](report/CodeQL.md) — full technical report (GitHub-readable)
+
+## Comparison Study: CodeQL vs Semgrep
+
+The [`sast-comparison/`](sast-comparison/) folder is a separate study that runs
+CodeQL and Semgrep against five intentionally vulnerable projects (Java, Node.js,
+Python, TypeScript, PHP) and normalizes the results into a comparable dataset.
+
+| Artifact | Contents |
+|---|---|
+| [`sast-comparison/summary.md`](sast-comparison/summary.md) | Full analysis: methodology, per-project findings, triage priorities |
+| [`sast-comparison/results.csv`](sast-comparison/results.csv) | 55-row matrix — one row per project/vulnerability, one column per scanner |
+| [`sast-comparison/real_results.csv`](sast-comparison/real_results.csv) | 74 detailed records with source path, rule ID, and review status |
+| [`sast-comparison/scripts/`](sast-comparison/scripts/) | `run-scans.ps1` and its user guide |
+| [`sast-comparison/source-codes/`](sast-comparison/source-codes/) | The five test projects |
+
+Headline result: 209 raw SARIF detections collapse to 74 normalized records across
+55 categories — 7 Critical, 42 High, 23 Medium, 2 Low.
+
+**Scope isolation:** every CodeQL config under `.github/codeql/` sets
+`paths-ignore: sast-comparison/**`, so the CI jobs analyze only `src/` and never
+raise alerts against the deliberately vulnerable comparison samples.
 
 ## License
 

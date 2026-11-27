@@ -411,8 +411,9 @@ actual runtime configuration.
    fields.
 5. Some records are synthetic, infrastructure-oriented, heuristic, or
    deployment-dependent.
-6. PHP has no CodeQL results in this dataset, so PHP coverage is limited to
-   Semgrep.
+6. PHP has no CodeQL coverage because CodeQL has no PHP front end, so PHP
+   results here come from Semgrep only and no cross-tool comparison is possible
+   for that project.
 7. Findings marked as false positives or requiring review must not be included
    in remediation metrics until manually confirmed.
 8. A finding absent from one scanner does not demonstrate that the weakness is

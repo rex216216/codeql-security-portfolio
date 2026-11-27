@@ -2,3 +2,6 @@ name: "Official Python Security Queries"
 
 queries:
   - uses: security-extended
+
+paths-ignore:
+  - sast-comparison/**
