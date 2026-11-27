@@ -1,0 +1,108 @@
+# ---------------------------------------------------------------------------
+# SAST comparison - repository .gitignore
+# ---------------------------------------------------------------------------
+
+# OS / editor
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------------------------------------------------------------------------
+# Node.js
+# ---------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ---------------------------------------------------------------------------
+# CodeQL databases and caches
+# Regenerate with scripts/run-scans.ps1 -ForceDatabaseRebuild
+# ---------------------------------------------------------------------------
+*-db/
+db-python/
+db-java/
+db-javascript/
+db-csharp/
+db-cpp/
+db-go/
+db-ruby/
+db-swift/
+.codeql-databases/
+codeql-databases/
+*.bqrs
+*.bqrs.info
+*.pack
+*.pack.d
+src.zip
+baseline-info.json
+codeql-database.yml
+.scan-manifest.json
+
+# ---------------------------------------------------------------------------
+# Scanner work directories
+# ---------------------------------------------------------------------------
+.scannerwork/
+.semgrep/
+.semgrep_logs/
+semgrep.log
+
+# ---------------------------------------------------------------------------
+# Build output
+# ---------------------------------------------------------------------------
+build/
+dist/
+out/
+target/
+*.class
+*.jar
+*.war
+*.o
+*.obj
+*.exe
+*.dll
+
+# ---------------------------------------------------------------------------
+# Archives and local backups
+# ---------------------------------------------------------------------------
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.bak
+*.bak[0-9]
+*.bak[0-9][0-9]
+*.orig
+*.rej
+*.tmp
+*~
+
+# ---------------------------------------------------------------------------
+# Deliberate exceptions
+# ---------------------------------------------------------------------------
+# The PHP SQL-injection examples open database/database.sqlite at runtime, so
+# the seeded sample database is part of the test fixture.
+!source-codes/php-code-examples-master/database/database.sqlite
+
+# The TypeScript project intentionally commits .env to demonstrate exposed
+# secrets. Its own .gitignore documents this decision.
+!source-codes/typescript-app-main/.env

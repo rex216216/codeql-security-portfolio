@@ -1,0 +1,56 @@
+Project,Vulnerability,CodeQL default,CodeQL extended,Semgrep
+Java,Insecure Deserialization,Critical,Critical,High
+Java,Cross-Site Scripting (XSS),High,High,Medium
+Java,Path Traversal,High,High,High
+Java,SQL Injection,High,High,High
+Java,Missing CSRF Protection,,,Medium
+Java,Stack-trace Exposure,,,Medium
+Node.js,Command Injection,Critical,Critical,High
+Node.js,Missing Rate Limiting,High,High,
+Node.js,Path Traversal,High,High,Medium
+Node.js,Prototype Pollution,High,High,
+Node.js,Remote Property Injection,,High,
+Node.js,SQL Injection,High,High,High
+Node.js,Cross-Site Scripting (XSS),Medium,Medium,
+Node.js,Missing CSRF Protection,,,Low
+Python,Command Injection,Critical,Critical,High
+Python,Server-Side Template Injection,Critical,Critical,High
+Python,Container Running as Root,,,High
+Python,Cross-Site Scripting (XSS),High,High,Medium
+Python,Debug Mode Enabled,High,High,Medium
+Python,Hardcoded Secret,,,High
+Python,Insecure Deserialization,,,High
+Python,Insecure Pickle Deserialization,,,High
+Python,Path Traversal,High,High,High
+Python,SQL Injection,High,High,High
+Python,Unsafe YAML Deserialization,,,High
+Python,Cloud Storage Publicly Accessible,,,Medium
+Python,Code Injection,,,Medium
+Python,Information Exposure,Medium,Medium,
+Python,Insecure Host Configuration,,,Medium
+Python,Least Privilege Violation,,,Medium
+Python,Missing CSRF Protection,,,Medium
+TypeScript,Code Injection,Critical,Critical,High
+TypeScript,Command Injection,Critical,Critical,High
+TypeScript,Server-Side Request Forgery (SSRF),Critical,Critical,
+TypeScript,Cross-Site Scripting (XSS),High,High,Medium
+TypeScript,Missing Rate Limiting,High,High,
+TypeScript,Path Traversal,High,High,Medium
+TypeScript,Prototype Pollution,High,High,
+TypeScript,Sensitive Data Logging,High,High,Low
+TypeScript,Clear-text Cookie,Medium,Medium,
+TypeScript,Client-exposed Cookie,Medium,Medium,
+TypeScript,Hardcoded Secret,,,Medium
+TypeScript,Log Injection,,Medium,
+TypeScript,Open Redirect,Medium,Medium,Medium
+PHP,Cleartext Transmission,,,High
+PHP,Code Injection,,,High
+PHP,Command Injection,,,High
+PHP,Debug Mode Enabled,,,High
+PHP,Path Traversal,,,High
+PHP,Sensitive Data Exposure,,,High
+PHP,SQL Injection,,,High
+PHP,Weak Cryptography,,,High
+PHP,XML External Entity (XXE),,,High
+PHP,Cross-Site Scripting (XSS),,,Medium
+PHP,Insecure Deserialization,,,Medium
